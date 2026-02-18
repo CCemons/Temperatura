@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>ANÁLISIS DE DATOS - DASHBOARD</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <header class="main-header">
+        <div class="header-content">
+            <img src="img/LOGO2.png" alt="TermosenseLogo" class="header-logo">
+            <h1 class="site-title">DATA ANALYTICS</h1>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="dispositivos.html" class="nav-link">Dispositivos</a>
+                <a href="circuito.html" class="nav-link">Circuito</a>
+                <a href="codificacion.html" class="nav-link">Codificación</a>
+                <a href="analisis.html" class="nav-link active">Análisis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="main-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Histórico de Temperatura</h2>
+                    <select id="filtroTiempo" class="nav-link" style="background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 5px; border-radius: 4px; color: white;">
+                        <option value="dia">Hoy (24h)</option>
+                        <option value="mes">Último Mes</option>
+                        <option value="anio">Año Actual</option>
+                    </select>
+                </div>
+                <canvas id="graficaHistorica" style="width: 100%; height: 300px; background: #fff; border-radius: 8px;"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Resumen de Mediciones</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha/Hora</th>
+                            <th>Temp. Registrada</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaDatos">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <aside class="stats-sidebar">
+            <div class="card-mini" style="border-left: 4px solid var(--accent-alert);">
+                <h3>Temperatura Máxima</h3>
+                <p id="tempMax" style="font-size: 1.5rem; font-family: 'Orbitron'; color: var(--accent-alert);">00.0 °C</p>
+                <span style="font-size: 0.7rem; color: var(--text-secondary);">Pico registrado hoy</span>
+            </div>
+
+            <div class="card-mini" style="border-left: 4px solid var(--accent-success);">
+                <h3>Temperatura Mínima</h3>
+                <p id="tempMin" style="font-size: 1.5rem; font-family: 'Orbitron'; color: var(--accent-success);">00.0 °C</p>
+                <span style="font-size: 0.7rem; color: var(--text-secondary);">Punto más bajo</span>
+            </div>
+
+            <div class="card-mini" style="border-left: 4px solid var(--accent-primary);">
+                <h3>Promedio Diario</h3>
+                <p id="tempProm" style="font-size: 1.5rem; font-family: 'Orbitron'; color: var(--accent-primary);">00.0 °C</p>
+                <span style="font-size: 0.7rem; color: var(--text-secondary);">Media aritmética 24h</span>
+            </div>
+            
+            <div class="card-mini">
+                <h3>Eficiencia Térmica</h3>
+                <p style="font-family: var(--font-mono); font-size: 0.9rem;">MAX6675 Precision: ±0.25°C</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script-analisis.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if(menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

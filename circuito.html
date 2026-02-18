@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CIRCUITO - CONEXIONES</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <header class="main-header">
+        <div class="header-content">
+            <img src="img/LOGO2.png" alt="TermosenseLogo" class="header-logo">
+            <h1 class="site-title">INGENIERÍA ELECTRÓNICA</h1>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="dispositivos.html" class="nav-link">Dispositivos</a>
+                <a href="circuito.html" class="nav-link active">Circuito</a>
+                <a href="codificacion.html" class="nav-link">Codificación</a>
+                <a href="analisis.html" class="nav-link">Análisis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="card">
+            <h2>Diagrama de Conexión SPI</h2>
+            <div class="img-container-tech">
+                <img src="img/diagrama_conexiones.png" alt="Diagrama Fritzing" style="max-width: 100%;">
+            </div>
+            
+        </section>
+
+        <section class="card">
+            <h2>Montaje Real Final</h2>
+            <div class="img-container-tech" style="border-color: var(--accent-success);">
+                <img src="img/montaje.png" alt="Foto del proyecto" style="width: 100%; border-radius: 8px;">
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem;">Vista del prototipo operando en entorno controlado.</p>
+        </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if(menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA DE MONITOREO - MAX6675</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="img/LOGUITO.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-grid"></div>
+    
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="img/LOGO2.png" alt="TermosenseLogo" class="header-logo">
+                <h1 class="site-title">TERMOMETRÍA INDUSTRIAL</h1>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link active">Inicio</a>
+                <a href="dispositivos.html" class="nav-link">Dispositivos</a>
+                <a href="circuito.html" class="nav-link">Circuito</a>
+                <a href="codificacion.html" class="nav-link">Codificación</a>
+                <a href="analisis.html" class="nav-link">Análisis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="monitor-card">
+            <div class="card-header">
+                <span class="status-dot"></span>
+                <h2>LECTURA EN TIEMPO REAL</h2>
+            </div>
+            
+            <div class="display-container">
+                <div class="temp-display" id="temp">--.- °C</div>
+                <div class="status-badge" id="estado">Sincronizando...</div>
+            </div>
+
+            <div class="graph-wrapper">
+                <canvas id="grafica"></canvas>
+            </div>
+        </section>
+
+        <aside class="info-sidebar">
+            <div class="card-mini">
+                <h3>Variable</h3>
+                <p>Temperatura del Agua</p>
+            </div>
+            <div class="card-mini">
+                <h3>Sensor</h3>
+                <p>MAX6675 (Termocupla K)</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>   
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if(menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

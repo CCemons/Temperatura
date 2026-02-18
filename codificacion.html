@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CÓDIGO - ARDUINO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <header class="main-header">
+        <div class="header-content">
+            <img src="img/LOGO2.png" alt="TermosenseLogo" class="header-logo">
+            <h1 class="site-title">PROGRAMACIÓN</h1>
+            <nav class="main-nav"><a href="index.html" class="nav-link">Inicio</a><a href="dispositivos.html" class="nav-link">Dispositivos</a><a href="circuito.html" class="nav-link">Circuito</a><a href="codificacion.html" class="nav-link active">Codificación</a><a href="analisis.html" class="nav-link">Análisis</a></nav>
+        </div>
+    </header>
+
+    <main class="dashboard-container" style="grid-template-columns: 1fr;">
+        <section class="card">
+            <h2>Código Base (MAX6675 Library)</h2>
+            <pre>
+#include "max6675.h"
+
+int ktcSCLK = 13;
+int ktcCS = 10;
+int ktcSO = 12;
+
+MAX6675 ktc(ktcSCLK, ktcCS, ktcSO);
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.print("Celsius: ");
+  Serial.println(ktc.readCelsius());
+  delay(1000);
+}
+            </pre>
+        </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('mobile-menu');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if(menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
